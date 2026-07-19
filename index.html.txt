@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>ZALMOXIS</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+background:#050505;
+color:#f5f5f5;
+font-family:Arial,Helvetica,sans-serif;
+overflow-x:hidden;
+
+}
+
+canvas{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-3;
+
+}
+
+.noise{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+opacity:.06;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+pointer-events:none;
+z-index:-2;
+
+}
+
+.scanlines{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+background:linear-gradient(
+rgba(255,255,255,.03) 50%,
+transparent 50%);
+background-size:100% 4px;
+opacity:.15;
+z-index:-1;
+
+}
+
+header{
+
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+}
+
+h1{
+
+font-size:7vw;
+letter-spacing:20px;
+font-weight:900;
+
+}
+
+.subtitle{
+
+margin-top:20px;
+letter-spacing:8px;
+font-size:14px;
+color:#999;
+
+}
+
+nav{
+
+margin-top:60px;
+
+}
+
+nav a{
+
+color:white;
+text-decoration:none;
+padding:12px 24px;
+border:1px solid white;
+margin:10px;
+display:inline-block;
+transition:.25s;
+
+}
+
+nav a:hover{
+
+background:white;
+color:black;
+
+}
+
+section{
+
+max-width:900px;
+margin:auto;
+padding:140px 30px;
+
+}
+
+h2{
+
+font-size:45px;
+margin-bottom:40px;
+letter-spacing:6px;
+
+}
+
+p{
+
+line-height:1.8;
+color:#ccc;
+font-size:18px;
+
+}
+
+.release{
+
+border:1px solid #333;
+padding:30px;
+margin-bottom:30px;
+transition:.3s;
+
+}
+
+.release:hover{
+
+border-color:white;
+transform:translateX(12px);
+
+}
+
+.button{
+
+display:inline-block;
+margin-top:25px;
+padding:15px 30px;
+border:1px solid white;
+text-decoration:none;
+color:white;
+
+}
+
+.button:hover{
+
+background:white;
+color:black;
+
+}
+
+footer{
+
+padding:80px;
+text-align:center;
+border-top:1px solid #222;
+color:#666;
+
+}
+
+.cursor{
+
+display:inline-block;
+width:12px;
+height:20px;
+background:white;
+animation:blink .8s infinite;
+
+}
+
+@keyframes blink{
+
+50%{opacity:0;}
+
+}
+
+.fade{
+
+opacity:0;
+transform:translateY(40px);
+transition:1.2s;
+
+}
+
+.fade.visible{
+
+opacity:1;
+transform:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<canvas id="bg"></canvas>
+
+<div class="noise"></div>
+<div class="scanlines"></div>
+
+<header>
+
+<h1>ZALMOXIS</h1>
+
+<div class="subtitle">
+
+INDUSTRIAL // AMBIENT // TECHNO // RITUAL
+
+</div>
+
+<nav>
+
+<a href="#manifesto">MANIFESTO</a>
+<a href="#music">RELEASES</a>
+<a href="#contact">CONTACT</a>
+
+</nav>
+
+</header>
+
+<section id="manifesto" class="fade">
+
+<h2>MANIFESTO</h2>
+
+<p>
+
+Sound is architecture.
+
+Steel remembers.
+
+Concrete breathes.
+
+Machines dream.
+
+The dancefloor is no longer entertainment.
+
+It is excavation.
+
+Each frequency removes another layer of civilisation.
+
+Every recording is a document recovered from an unknown future.
+
+No nostalgia.
+
+No trend.
+
+Only transmission.
+
+</p>
+
+</section>
+
+<section id="music" class="fade">
+
+<h2>RELEASES</h2>
+
+<div class="release">
+
+<h3>ABOMINATION</h3>
+
+<br>
+
+<p>
+
+Industrial pressure.
+
+Collapsed machinery.
+
+Dark ambient.
+
+Noise.
+
+Coming Soon.
+
+</p>
+
+</div>
+
+<div class="release">
+
+<h3>LIVE ARCHIVE</h3>
+
+<br>
+
+<p>
+
+Improvised recordings.
+
+Warehouse performances.
+
+Field recordings.
+
+Ritual electronics.
+
+</p>
+
+</div>
+
+<div class="release">
+
+<h3>DJ MIXES</h3>
+
+<br>
+
+<p>
+
+Industrial.
+
+Hard Techno.
+
+EBM.
+
+Noise.
+
+Experimental.
+
+</p>
+
+</div>
+
+</section>
+
+<section id="contact" class="fade">
+
+<h2>CONTACT</h2>
+
+<p>
+
+BOOKINGS
+
+<br><br>
+
+Instagram
+
+<br>
+
+Bandcamp
+
+<br>
+
+SoundCloud
+
+<br>
+
+Email
+
+</p>
+
+<a href="#" class="button">
+
+ENTER ARCHIVE
+
+</a>
+
+</section>
+
+<footer>
+
+Transmission Active
+
+<br><br>
+
+© ZALMOXIS
+
+</footer>
+
+<script>
+
+const canvas=document.getElementById("bg");
+
+const ctx=canvas.getContext("2d");
+
+resize();
+
+window.onresize=resize;
+
+function resize(){
+
+canvas.width=innerWidth;
+
+canvas.height=innerHeight;
+
+}
+
+const pts=[];
+
+for(let i=0;i<140;i++){
+
+pts.push({
+
+x:Math.random()*canvas.width,
+
+y:Math.random()*canvas.height,
+
+vx:(Math.random()-.5)*0.4,
+
+vy:(Math.random()-.5)*0.4
+
+});
+
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+ctx.strokeStyle="rgba(255,255,255,.08)";
+
+ctx.fillStyle="white";
+
+for(let p of pts){
+
+p.x+=p.vx;
+
+p.y+=p.vy;
+
+if(p.x<0||p.x>canvas.width)p.vx*=-1;
+
+if(p.y<0||p.y>canvas.height)p.vy*=-1;
+
+ctx.beginPath();
+
+ctx.arc(p.x,p.y,1.3,0,Math.PI*2);
+
+ctx.fill();
+
+for(let q of pts){
+
+let dx=p.x-q.x;
+
+let dy=p.y-q.y;
+
+let d=Math.sqrt(dx*dx+dy*dy);
+
+if(d<120){
+
+ctx.beginPath();
+
+ctx.moveTo(p.x,p.y);
+
+ctx.lineTo(q.x,q.y);
+
+ctx.stroke();
+
+}
+
+}
+
+}
+
+requestAnimationFrame(animate);
+
+}
+
+animate();
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+
+entry.target.classList.add("visible");
+
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade").forEach(el=>observer.observe(el));
+
+document.querySelector("h1").innerHTML="";
+
+const text="ZALMOXIS";
+
+let i=0;
+
+function type(){
+
+if(i<text.length){
+
+document.querySelector("h1").innerHTML+=text.charAt(i);
+
+i++;
+
+setTimeout(type,180);
+
+}else{
+
+document.querySelector("h1").innerHTML+='<span class="cursor"></span>';
+
+}
+
+}
+
+type();
+
+</script>
+
+</body>
+</html>
